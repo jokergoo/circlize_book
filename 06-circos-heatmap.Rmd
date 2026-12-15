@@ -492,6 +492,8 @@ several values to get a best space) after the last sector (the fifth sector)
 by `gap.after` parameter in `circos.par()`, later I draw the column names in
 the last sector in `panel.fun`.
 
+The first matrix column is the outermost heatmap ring, so use decreasing y coordinates to place the column labels at the centers of their rings.
+
 ```{r}
 circos.par(gap.after = c(2, 2, 2, 2, 10))
 circos.heatmap(mat1, split = split, col = col_fun1, track.height = 0.4)
@@ -500,7 +502,7 @@ circos.track(track.index = get.current.track.index(), panel.fun = function(x, y)
         cn = colnames(mat1)
         n = length(cn)
         circos.text(rep(CELL_META$cell.xlim[2], n) + convert_x(1, "mm"), 
-            1:n - 0.5, cn, 
+            n - seq_len(n) + 0.5, cn,
             cex = 0.5, adj = c(0, 0.5), facing = "inside")
     }
 }, bg.border = NA)
